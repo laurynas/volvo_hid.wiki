@@ -74,9 +74,9 @@ Recreate ramdisk
 ```
 cd initrd
 find . | cpio --create --format='newc' | gzip > ../myinitd.img
-```
-
+cd ..
 abootimg --create myboot.img -f bootimg.cfg -k zImage -r myinitrd.img
+```
 
 Create new boot image
 
