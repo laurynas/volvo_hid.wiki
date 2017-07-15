@@ -32,23 +32,67 @@ lrwxrwxrwx 1 root root 20 2017-07-15 11:02 BOOT -> /dev/block/mmcblk0p8
 Dump boot image
 
 ```
-cat /dev/block/mmcblk0p8 > /data/local/tmp/boot.img
+cat /dev/block/platform/dw_mmc/by-name/BOOT > /data/local/tmp/boot.img
 ```
 
 Download image
 
 ```
-adb pull /data/local/tmp/boot.img .
+adb pull /data/local/tmp/boot.img /tmp/boot.img
 ```
 
 ## Unpack boot.img
+
+On Ubuntu / Debian install [`abootimg`](https://git.gitorious.org/ac100/abootimg.git)
+
+```
+sudo apt-get install abootimg
+```
+
+Extract boot image
+
+```
+mkdir boot
+cd boot
+abootimg -x /tmp/boot.img
+```
+
+Extract ram disk
+
+```
+mkdir initrd
+cd initrd
+cat ../initrd.img | gunzip | cpio -vid
+```
 
 ## Modify init.rc
 
 ## Repack boot.img
 
+Recreate ramdisk
+
+```
+cd initrd
+find . | cpio --create --format='newc' | gzip > ../myinitd.img
+```
+
+abootimg --create myboot.img -f bootimg.cfg -k zImage -r myinitrd.img
+
+Create new boot image
+
+```
+abootimg --create /tmp/myboot.img -f bootimg.cfg -k zImage -r myinitrd.img
+```
+
 ## Upload boot.img
 
+Upload new boot image to the device
+
+```
+adb push /tmp/myboot.img /data/local/tmp/
+adb shell
+cat /data/local/tmp/newboot.img > /dev/block/platform/dw_mmc/by-name/BOOT
+```
 
 ## Resources
  - http://k.japko.eu/boot-img-manipulation.html
