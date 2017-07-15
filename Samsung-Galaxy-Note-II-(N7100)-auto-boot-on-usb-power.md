@@ -65,7 +65,26 @@ cd initrd
 cat ../initrd.img | gunzip | cpio -vid
 ```
 
-## Modify init.rc
+## Modify rc files
+
+Change `init.rc` `on charger` section
+
+```
+on charger
+    #class_start charger
+    trigger late-init
+```
+
+Disable `init.smdk4x12.rc` `on charger` power options
+
+```
+on charger
+# CPU Frequency Governor
+    #write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor powersave
+
+# EHCI runtime enable for LPA
+    #write /sys/devices/platform/s5p-ehci/power/control auto
+```
 
 ## Repack boot.img
 
