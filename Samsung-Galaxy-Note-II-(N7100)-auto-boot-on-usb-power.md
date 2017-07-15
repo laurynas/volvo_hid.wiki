@@ -91,7 +91,7 @@ Upload new boot image to the device
 ```
 adb push /tmp/myboot.img /data/local/tmp/
 adb shell
-cat /data/local/tmp/newboot.img > /dev/block/platform/dw_mmc/by-name/BOOT
+cat /data/local/tmp/myboot.img > /dev/block/platform/dw_mmc/by-name/BOOT
 ```
 
 ## Resources
