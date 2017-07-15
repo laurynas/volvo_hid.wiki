@@ -23,10 +23,22 @@ List partitions by name
 ls -l /dev/block/platform/dw_mmc/by-name/
 ```
 
-In results look for `BOOT` partition.
+In results look for `BOOT` partition:
 
 ```
 lrwxrwxrwx 1 root root 20 2017-07-15 11:02 BOOT -> /dev/block/mmcblk0p8
+```
+
+Dump boot image
+
+```
+cat /dev/block/mmcblk0p8 > /data/local/tmp/boot.img
+```
+
+Download image
+
+```
+adb pull /data/local/tmp/boot.img .
 ```
 
 ## Unpack boot.img
