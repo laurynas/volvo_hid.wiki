@@ -1,5 +1,3 @@
-To enable Samsung Galaxy Note II auto booting on USB power, boot image has to be modified.
-
 ## Steps
 
 - Download boot.img from Android device
